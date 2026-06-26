@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OrbitTV Player Pro - Web</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+<div id="app">
+  <section id="loginPage" class="page active">
+    <div class="login-shell">
+      <div class="brand-panel">
+        <div class="logo-orbit"><span class="play">▶</span></div>
+        <h1>OrbitTV Player Pro</h1>
+        <p>Your Universe of Channels</p>
+        <div class="badges"><span>Live TV</span><span>Movies</span><span>Series</span><span>Web Player</span></div>
+      </div>
+      <div class="login-card">
+        <div class="tabs">
+          <button class="tab active focusable" data-tab="xtream">Xtream Codes</button>
+          <button class="tab focusable" data-tab="m3u">M3U URL</button>
+        </div>
+        <div id="xtreamForm" class="form-block active">
+          <input id="serverUrl" class="focusable" placeholder="Server URL e.g. http://vipiptv.ottc.xyz:80" />
+          <input id="username" class="focusable" placeholder="Username" />
+          <input id="password" class="focusable" placeholder="Password" type="password" />
+          <button id="loginXtream" class="primary focusable">LOGIN</button>
+        </div>
+        <div id="m3uForm" class="form-block">
+          <input id="m3uUrl" class="focusable" placeholder="Paste M3U playlist URL" />
+          <button id="loginM3u" class="primary focusable">LOAD PLAYLIST</button>
+        </div>
+        <div id="loginMsg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="homePage" class="page">
+    <header class="topbar">
+      <div class="brand"><div class="mini-logo">▶</div><div><b>OrbitTV Player Pro</b><small>Web Dashboard</small></div></div>
+      <div class="clock" id="clock">--:--</div>
+      <div class="top-actions"><button id="settingsBtn" class="icon-btn focusable">Info</button><button id="logoutBtn" class="icon-btn focusable">Logout</button></div>
+    </header>
+    <main class="home-grid">
+      <button class="tile live focusable" data-section="live"><span class="emoji">📺</span><b>Live TV</b><small id="liveCount">0 channels</small><em>WATCH NOW</em></button>
+      <button class="tile movies focusable" data-section="movies"><span class="emoji">🎬</span><b>Movies</b><small id="moviesCount">0 movies</small><em>CINEMA</em></button>
+      <button class="tile series focusable" data-section="series"><span class="emoji">🧩</span><b>Series</b><small id="seriesCount">0 series</small><em>EPISODES</em></button>
+    </main>
+    <aside class="info-panel">
+      <h3>Support</h3>
+      <p>Telegram: <b>@dzekcano72</b></p>
+      <p>WhatsApp: <b>+386 69 843 976</b></p>
+    </aside>
+  </section>
+
+  <section id="browsePage" class="page">
+    <header class="topbar"><button id="backHome" class="icon-btn focusable">← Home</button><div class="section-title" id="sectionTitle">Live TV</div><input id="searchBox" class="search focusable" placeholder="Search..." /></header>
+    <div class="browse-layout">
+      <nav id="categoryList" class="list category-list"></nav>
+      <main id="itemList" class="list item-list"></main>
+      <aside class="preview-panel">
+        <video id="video" controls playsinline></video>
+        <div id="nowTitle" class="now-title">Choose channel</div>
+        <button id="fullBtn" class="primary focusable">FULL SCREEN</button>
+        <p class="hint">Klikni kanal jednom za preview. Klikni isti kanal ponovo ili FULL SCREEN za pun ekran.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="icon-btn focusable">×</button><h2>OrbitTV Player Pro</h2><p>Web verzija istog playera sa jakim fokusom za TV daljinski, tastaturu i Android/Fire TV browser.</p><p>Kontakt: Telegram @dzekcano72 / WhatsApp +386 69 843 976</p></div></section>
+</div>
+<script src="app.js"></script>
+
+<section style="padding:40px;background:#06151c;color:white">
+<h2 style="text-align:center;color:#27e0d7">Download OrbitTV Players</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1100px;margin:auto">
+<div style="background:#0d2028;padding:20px;border-radius:15px">
+<h3>OrbitTV Player Pro</h3>
+<p>Downloader Code: <b>8348445</b></p>
+<p><a href="https://github.com/dzevdzet1972-cmyk/OrbitTV_Player_Pro/releases/download/v1.0/OrbitTV_Player_Pro_FINAL.apk">Download APK</a></p>
+</div>
+<div style="background:#0d2028;padding:20px;border-radius:15px">
+<h3>OrbitTV Player Pro 8 Super</h3>
+<p>Downloader Code: <b>8226093</b></p>
+<p><a href="https://github.com/dzevdzet1972-cmyk/OrbitTV_Player_Pro_8_0/releases/download/v1.0/OrbitTV_Player_Pro_8_0.apk">Download APK</a></p>
+</div>
+<div style="background:#0d2028;padding:20px;border-radius:15px">
+<h3>Orbit Stalker V3</h3>
+<p>Downloader Code: <b>8767995</b></p>
+<p><a href="https://github.com/dzevdzet1972-cmyk/Orbit_stalker_v3/releases/download/v1.0/Orbit_stalker_v3.apk">Download APK</a></p>
+</div>
+</div>
+<h2 style="text-align:center;color:#27e0d7;margin-top:50px">OrbitTV Packages</h2>
+<table style="margin:auto;border-collapse:collapse;max-width:700px;width:100%;color:white">
+<tr><th>Package</th><th>Price</th></tr>
+<tr><td>1 Month</td><td>10 €</td></tr>
+<tr><td>3 Months</td><td>18 €</td></tr>
+<tr><td>5 Months</td><td>28 €</td></tr>
+<tr><td>1 Year - 3 Connections</td><td>35 €</td></tr>
+</table>
+</section>
+</body>
+</html>
